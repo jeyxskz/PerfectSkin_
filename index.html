@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Perfect Skin</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Allura&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family:'Poppins', sans-serif;
+      background:#f8f8f6;
+      color:#4d5c50;
+    }
+
+    /* HEADER */
+
+    header{
+      background:linear-gradient(to right,#dff1e3,#f5f1ec);
+      padding:40px;
+      text-align:center;
+      border-bottom:1px solid #cfe3d2;
+    }
+
+    .logo{
+      font-family:'Allura', cursive;
+      font-size:70px;
+      color:#7FBF9A;
+    }
+
+    .slogan{
+      letter-spacing:4px;
+      margin-top:10px;
+      color:#6c8c74;
+      font-size:14px;
+    }
+
+    /* NAVBAR */
+
+    nav{
+      background:#A8D5BA;
+      padding:15px;
+      position:sticky;
+      top:0;
+      z-index:100;
+    }
+
+    nav ul{
+      display:flex;
+      justify-content:center;
+      gap:40px;
+      list-style:none;
+    }
+
+    nav a{
+      text-decoration:none;
+      color:white;
+      font-weight:500;
+      transition:0.3s;
+    }
+
+    nav a:hover{
+      opacity:0.7;
+    }
+
+    /* LAYOUT */
+
+    .container{
+      display:grid;
+      grid-template-columns:250px 1fr;
+      gap:30px;
+      padding:40px;
+    }
+
+    /* SIDEBAR */
+
+    aside{
+      background:white;
+      padding:25px;
+      border-radius:25px;
+      box-shadow:0 5px 20px rgba(0,0,0,0.05);
+      height:fit-content;
+    }
+
+    aside h2{
+      margin-bottom:15px;
+      color:#7FBF9A;
+    }
+
+    aside ul{
+      list-style:none;
+      margin-bottom:30px;
+    }
+
+    aside li{
+      margin:12px 0;
+      color:#6a6a6a;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    aside li:hover{
+      color:#7FBF9A;
+    }
+
+    /* MAIN */
+
+    main{
+      display:flex;
+      flex-direction:column;
+      gap:30px;
+    }
+
+    .hero{
+      background:linear-gradient(rgba(255,255,255,0.5), rgba(255,255,255,0.5)),
+      url('https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=1200');
+      background-size:cover;
+      background-position:center;
+      height:450px;
+      border-radius:30px;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      padding:50px;
+      box-shadow:0 10px 25px rgba(0,0,0,0.05);
+    }
+
+    .hero h1{
+      font-size:60px;
+      font-family:'Allura', cursive;
+      color:#5E8F73;
+    }
+
+    .hero p{
+      max-width:500px;
+      margin-top:15px;
+      line-height:1.7;
+      color:#4c5c50;
+    }
+
+    .hero button{
+      width:180px;
+      margin-top:25px;
+      padding:14px;
+      border:none;
+      border-radius:40px;
+      background:#7FBF9A;
+      color:white;
+      font-size:15px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .hero button:hover{
+      background:#5E8F73;
+    }
+
+    /* CARDS */
+
+    .section-title{
+      color:#7FBF9A;
+      margin-bottom:10px;
+    }
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:20px;
+    }
+
+    .card{
+      background:white;
+      border-radius:25px;
+      overflow:hidden;
+      box-shadow:0 5px 20px rgba(0,0,0,0.05);
+      transition:0.3s;
+    }
+
+    .card:hover{
+      transform:translateY(-5px);
+    }
+
+    .card img{
+      width:100%;
+      height:220px;
+      object-fit:cover;
+    }
+
+    .card-content{
+      padding:20px;
+    }
+
+    .card h3{
+      margin-bottom:10px;
+      color:#5E8F73;
+    }
+
+    .card p{
+      font-size:14px;
+      color:#666;
+      line-height:1.6;
+    }
+
+    /* SAKURA BANNER */
+
+    .banner{
+      background:linear-gradient(to right,#dff1e3,#ffffff);
+      padding:40px;
+      border-radius:30px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .banner h2{
+      font-size:45px;
+      font-family:'Allura', cursive;
+      color:#7FBF9A;
+    }
+
+    .banner p{
+      margin-top:10px;
+      color:#666;
+      max-width:500px;
+    }
+
+    .banner button{
+      padding:14px 28px;
+      border:none;
+      border-radius:30px;
+      background:#7FBF9A;
+      color:white;
+      cursor:pointer;
+    }
+
+    /* TESTIMONIALS */
+
+    .testimonial{
+      background:white;
+      padding:25px;
+      border-radius:25px;
+      box-shadow:0 5px 20px rgba(0,0,0,0.05);
+    }
+
+    .testimonial p{
+      color:#666;
+      line-height:1.8;
+    }
+
+    .testimonial strong{
+      display:block;
+      margin-top:15px;
+      color:#5E8F73;
+    }
+
+    /* FOOTER */
+
+    footer{
+      background:#A8D5BA;
+      margin-top:40px;
+      padding:40px;
+      text-align:center;
+      color:white;
+    }
+
+    footer h2{
+      font-family:'Allura', cursive;
+      font-size:45px;
+      margin-bottom:10px;
+    }
+
+    footer p{
+      margin:10px 0;
+    }
+
+    .socials{
+      margin-top:20px;
+      display:flex;
+      justify-content:center;
+      gap:20px;
+    }
+
+    .socials a{
+      color:white;
+      text-decoration:none;
+      font-weight:500;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:900px){
+
+      .container{
+        grid-template-columns:1fr;
+      }
+
+      nav ul{
+        flex-wrap:wrap;
+        gap:20px;
+      }
+
+      .hero h1{
+        font-size:50px;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+
+  <header>
+    <div class="logo">Perfect Skin</div>
+    <div class="slogan">RUTINAS SIMPLES · PIEL INCREÍBLE</div>
+  </header>
+
+  <!-- NAVBAR -->
+
+  <nav>
+    <ul>
+      <li><a href="#">Inicio</a></li>
+      <li><a href="#">Productos</a></li>
+      <li><a href="#">Sakura Collection</a></li>
+      <li><a href="#">Sobre Nosotros</a></li>
+      <li><a href="#">Contacto</a></li>
+    </ul>
+  </nav>
+
+  <!-- MAIN LAYOUT -->
+
+  <div class="container">
+
+    <!-- SIDEBAR -->
+
+    <aside>
+
+      <h2>Categorías</h2>
+
+      <ul>
+        <li>Cremas Faciales</li>
+        <li>Sérums</li>
+        <li>Mascarillas</li>
+        <li>Gel Limpiador</li>
+        <li>Tónicos</li>
+      </ul>
+
+      <h2>Promociones</h2>
+
+      <ul>
+        <li>🌸 Sakura Collection</li>
+        <li>✨ 20% OFF</li>
+        <li>🎁 Kits de Rutina</li>
+      </ul>
+
+      <h2>Redes</h2>
+
+      <ul>
+        <li>Instagram</li>
+        <li>TikTok</li>
+        <li>Facebook</li>
+      </ul>
+
+    </aside>
+
+    <!-- MAIN -->
+
+    <main>
+
+      <!-- HERO -->
+
+      <section class="hero">
+        <h1>Natural Beauty Starts Here</h1>
+
+        <p>
+          Descubre una rutina simple, natural y efectiva diseñada para resaltar la belleza real de tu piel.
+          Ingredientes suaves, estética minimalista y resultados increíbles.
+        </p>
+
+        <button>Comprar Ahora</button>
+      </section>
+
+      <!-- PRODUCTS -->
+
+      <section>
+
+        <h2 class="section-title">Productos Destacados</h2>
+
+        <div class="cards">
+
+          <div class="card">
+            <img src="https://images.unsplash.com/photo-1556228578-8c89e6adf883?q=80&w=1000" alt="">
+            <div class="card-content">
+              <h3>Crema Hidratante</h3>
+              <p>Hidratación profunda con ingredientes naturales y textura ligera.</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?q=80&w=1000" alt="">
+            <div class="card-content">
+              <h3>Sérum Facial</h3>
+              <p>Brillo natural y cuidado delicado para una piel luminosa.</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="https://images.unsplash.com/photo-1570194065650-d99fb4d8a1f9?q=80&w=1000" alt="">
+            <div class="card-content">
+              <h3>Mascarilla Facial</h3>
+              <p>Una experiencia relajante inspirada en la naturaleza.</p>
+            </div>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- SAKURA BANNER -->
+
+      <section class="banner">
+
+        <div>
+          <h2>Sakura Collection</h2>
+
+          <p>
+            Inspirada en la delicadeza de la flor de cerezo, nuestra colección limitada
+            combina belleza, hidratación y una experiencia sensorial única.
+          </p>
+        </div>
+
+        <button>Ver Colección</button>
+
+      </section>
+
+      <!-- TESTIMONIAL -->
+
+      <section class="testimonial">
+
+        <p>
+          “Perfect Skin transformó completamente mi rutina. Los productos son simples,
+          suaves y realmente hacen que mi piel se vea más saludable.”
+        </p>
+
+        <strong>— Valentina R.</strong>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <h2>Perfect Skin</h2>
+
+    <p>Rutinas simples · Piel increíble</p>
+
+    <p>contacto@perfectskin.com</p>
+
+    <div class="socials">
+      <a href="#">Instagram</a>
+      <a href="#">TikTok</a>
+      <a href="#">Facebook</a>
+    </div>
+
+    <p style="margin-top:20px;">
+      © 2026 Perfect Skin. Todos los derechos reservados.
+    </p>
+
+  </footer>
+
+</body>
+</html>
